@@ -1,0 +1,7 @@
+interface:
+  display_name: "TB2 to TB1 Migration"
+  short_description: "Convert Harbor TB2 datasets to TB1."
+  default_prompt: "Use $tb2-to-tb1-migration to convert this Harbor/TB2 task dataset into a validated Terminal-Bench 1.x dataset, produce MIGRATION.md guidance, and package the result cleanly."
+
+policy:
+  allow_implicit_invocation: true
