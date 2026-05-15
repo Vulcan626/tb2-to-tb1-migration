@@ -120,7 +120,7 @@ else
 fi
 
 ${PYTHON_BIN} -m pip install pytest==8.4.1 --break-system-packages || ${PYTHON_BIN} -m pip install pytest==8.4.1
-${PYTHON_BIN} -m pytest "${TEST_DIR}/test_outputs.py" -rA
+${PYTHON_BIN} -m pytest "${TEST_DIR:-/tests}/test_outputs.py" -rA
 """
 
 SOLUTION_TEXT = """\

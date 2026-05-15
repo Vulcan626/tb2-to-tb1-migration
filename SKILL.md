@@ -60,7 +60,9 @@ Follow these rules exactly:
 - Preserve reward-file and CTRF logic when the source `tests/test.sh` already uses them and the migrated verifier remains runnable.
 - Keep `tests/` in the TB1 output because `tests/test_outputs.py` and helper files remain part of the verifier payload.
 - Remove the migrated `tests/test.sh` after promoting it to root `run-tests.sh`.
+- When the verifier references the test file directly, prefer `"${TEST_DIR:-/tests}/test_outputs.py"` over a hard-coded `/tests/test_outputs.py` so the task remains compatible with both env-driven and legacy `/tests` runners.
 - Ensure `run-tests.sh` still emits pytest parser-compatible output, typically by preserving or adding `-rA`.
+- If `run-tests.sh` uses `--ctrf`, make sure `pytest-json-ctrf` is installed in that script or otherwise already available in the image/runtime.
 - Prefer copying source `solution/solve.sh` into root `solution.sh` when it exists.
 - Use a placeholder `solution.sh` only when TB2 has no usable oracle solution.
 
@@ -87,6 +89,7 @@ Also strip Dockerfile `# syntax=docker/dockerfile:...` lines from converted outp
 - Do not assume reward-file logic must be removed. In practice, preserving the source verifier behavior is usually better if TB1 still runs it cleanly.
 - Do not promise oracle success just because a source `solution/solve.sh` exists. Smoke it with `terminal-bench run -a oracle` on sampled tasks.
 - Be careful with build context. A wrong `docker-compose.yaml` can accidentally pull verifier files into the image.
+- A TB1 task can pass under a runner that injects `/tests` even if the verifier path is hard-coded, but that still leaves a portability hazard. Prefer the `TEST_DIR`-aware form in migrated outputs and examples.
 - Some terminus-style agents may emit parser warnings such as extra text around JSON objects. Treat that as an agent formatting issue, not immediate evidence that the migrated TB1 task is broken, and wait for the final run result before judging the migration.
 
 ## Subagent split

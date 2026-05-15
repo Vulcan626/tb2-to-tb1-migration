@@ -35,6 +35,8 @@ The most important learned rules are:
 
 - Do not blindly replace source `solution/solve.sh` with a placeholder. Preserve it when it exists.
 - Do not blindly rewrite source `tests/test.sh` into a minimal pytest wrapper. Prefer promoting it to root `run-tests.sh`.
+- When a verifier path must be referenced directly, prefer `"${TEST_DIR:-/tests}/test_outputs.py"` over a hard-coded `/tests/test_outputs.py`.
+- If the verifier uses `--ctrf`, make sure `pytest-json-ctrf` is installed in the runtime or by `run-tests.sh`.
 - Do not assume Harbor reward files or CTRF output must be removed. Preserve them if the verifier still runs cleanly in TB1.
 - Keep `tests/` in the TB1 output. It is still part of the verifier payload.
 - If the source batch contains incomplete tasks, filter them out before conversion and record a kept/skipped manifest.
@@ -128,4 +130,3 @@ In practice this does not automatically mean the migrated TB1 task is broken. Wa
 
 - [SKILL.md](SKILL.md): skill-facing workflow and operating guidance
 - [MIGRATION.md](MIGRATION.md): detailed migration policy and validation rules
-

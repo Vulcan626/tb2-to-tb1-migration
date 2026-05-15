@@ -135,6 +135,8 @@ TB1 expects parser-readable stdout.
 - preserve source reward-file and CTRF behavior when the migrated verifier still runs cleanly
 - keep output compatible with the TB1 pytest parser
 - retain or add `-rA` when pytest is used
+- prefer `"${TEST_DIR:-/tests}/test_outputs.py"` when directly referencing the verifier test file
+- install `pytest-json-ctrf` whenever `--ctrf` is used and the runtime does not already guarantee it
 
 Recommended rule:
 
@@ -145,7 +147,7 @@ Recommended rule:
 Preferred command shape:
 
 ```bash
-python -m pytest "${TEST_DIR}/test_outputs.py" -rA
+python -m pytest "${TEST_DIR:-/tests}/test_outputs.py" -rA
 ```
 
 But if the source `tests/test.sh` already installs plugins such as `pytest-json-ctrf` and writes `reward.txt`, preserve that behavior unless it breaks TB1 execution.
@@ -180,6 +182,8 @@ Static validation must confirm:
 - `run-tests.sh` is the only intended TB1 verifier entrypoint
 - `run-tests.sh` preserves or improves source verifier behavior
 - `run-tests.sh` invokes pytest with `-rA` when pytest is used
+- `run-tests.sh` does not depend on a single runner-specific test mount path when a `TEST_DIR`-aware form is available
+- any use of `--ctrf` is matched by `pytest-json-ctrf` availability in the runtime
 - timeouts are `1800.0`
 - forbidden files and directories are absent
 
